@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alma Bimbel - Berakhlaq, Cerdas, Prestasi Tuntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        alma: {
+                            blue: '#627CA3',
+                            blueDark: '#475D80',
+                            blueLight: '#EBF0F7',
+                            pink: '#E8A5B8',
+                            pinkDark: '#9A4B63',
+                            pinkLight: '#FDF2F5',
+                            teal: '#7BB0A8',
+                            emerald: '#0B8A5B',
+                            emeraldDark: '#076E48',
+                            navy: '#0D1321',
+                            gold: '#E59A38',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-dots {
+            background-image: radial-gradient(#627CA3 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #F4F7FB 0%, #FDF2F5 50%, #EEF6F5 100%);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .tab-active {
+            background-color: #0B8A5B;
+            color: white;
+            border-color: #0B8A5B;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased selection:bg-alma-pink selection:text-white bg-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-alma-blue to-alma-teal flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-book-open-reader text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl text-alma-blue tracking-tight">Alma <span class="text-alma-pinkDark">BIMBEL</span></span>
+                        <p class="text-[11px] font-medium text-slate-500 -mt-1">Berakhlaq, Cerdas, Prestasi Tuntas</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-7 font-medium text-sm">
+                    <a href="#beranda" class="text-slate-600 hover:text-alma-blue transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-slate-600 hover:text-alma-blue transition-colors">Tentang Kami</a>
+                    <a href="#visi-misi" class="text-slate-600 hover:text-alma-blue transition-colors">Visi & Misi</a>
+                    <a href="#program" class="text-slate-600 hover:text-alma-emerald font-semibold transition-colors">Program Belajar</a>
+                    <a href="#bank-soal" class="text-slate-600 hover:text-alma-blue font-semibold transition-colors">Kumpulan Soal</a>
+                    <a href="#kontak" class="text-slate-600 hover:text-alma-blue transition-colors">Kontak</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20bertanya%20tentang%20pendaftaran%20bimbingan%20belajar." target="_blank" class="inline-flex items-center gap-2 bg-gradient-to-r from-alma-pinkDark to-alma-blue hover:opacity-95 text-white font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Daftar Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-alma-blue p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" class="block py-2 text-slate-700 font-medium hover:text-alma-blue">Beranda</a>
+            <a href="#tentang" class="block py-2 text-slate-700 font-medium hover:text-alma-blue">Tentang Kami</a>
+            <a href="#visi-misi" class="block py-2 text-slate-700 font-medium hover:text-alma-blue">Visi & Misi</a>
+            <a href="#program" class="block py-2 text-alma-emerald font-semibold">Program Belajar</a>
+            <a href="#bank-soal" class="block py-2 text-alma-blue font-semibold">Kumpulan Soal-Soal</a>
+            <a href="#kontak" class="block py-2 text-slate-700 font-medium hover:text-alma-blue">Kontak</a>
+            <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20bertanya%20tentang%20pendaftaran." target="_blank" class="flex items-center justify-center gap-2 bg-alma-pinkDark text-white font-semibold py-3 rounded-xl mt-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-gradient overflow-hidden">
+        <div class="absolute inset-0 bg-dots opacity-15 pointer-events-none"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-alma-pink/25 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 left-10 w-80 h-80 bg-alma-teal/20 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white shadow-sm border border-alma-pink/40 text-alma-pinkDark font-semibold text-xs sm:text-sm mb-6">
+                        <span class="w-2 h-2 rounded-full bg-alma-teal animate-ping"></span>
+                        Bimbingan Belajar Berbasis Akhlaq & Karakter
+                    </div>
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-slate-800 leading-tight mb-6">
+                        Wujudkan Generasi <span class="text-alma-blue">Cerdas</span>, <span class="text-alma-pinkDark">Berakhlaq</span> & <span class="text-alma-teal">Prestasi Tuntas</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>Alma Bimbel</strong> hadir mendampingi putra-putri Anda belajar dengan suasana yang menyenangkan, interaktif, dan mengedepankan adab serta pendidikan karakter di Mayong, Jepara.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#program" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-alma-emerald hover:bg-alma-emeraldDark text-white font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            Lihat Program Belajar
+                        </a>
+                        <a href="#bank-soal" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-8 py-4 rounded-2xl border border-slate-200 shadow-sm transition-all">
+                            <i class="fa-solid fa-file-pen text-alma-blue"></i>
+                            Latihan Soal Online
+                        </a>
+                    </div>
+
+                    <!-- Mini Highlights -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-slate-200/70 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-bold text-2xl text-alma-blue">100%</p>
+                            <p class="text-xs text-slate-500 font-medium">Fokus Akhlaq & Adab</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-alma-pinkDark">Kreatif</p>
+                            <p class="text-xs text-slate-500 font-medium">Modul Sesuai Level</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-2xl text-alma-teal">Tuntas</p>
+                            <p class="text-xs text-slate-500 font-medium">Bimbingan Akademik</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="bg-gradient-to-br from-alma-blue via-alma-blueDark to-alma-pinkDark p-1 rounded-[2.2rem] shadow-2xl animate-float">
+                            <div class="bg-white rounded-[2rem] p-8 text-center relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-32 h-32 bg-alma-pinkLight rounded-bl-full -z-0"></div>
+                                <div class="relative z-10">
+                                    <div class="w-24 h-24 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-alma-blueLight to-alma-pinkLight border-2 border-alma-teal/40 flex flex-col items-center justify-center shadow-inner">
+                                        <span class="font-display font-bold text-3xl text-alma-teal">الما</span>
+                                        <i class="fa-solid fa-book-open text-alma-gold text-sm mt-1"></i>
+                                    </div>
+                                    <h2 class="font-display font-bold text-3xl text-alma-blue">Alma <span class="text-alma-pinkDark">BIMBEL</span></h2>
+                                    <p class="text-xs font-semibold uppercase tracking-widest text-alma-teal mt-1 mb-6">Gemar & Senang Belajar</p>
+
+                                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100 text-left space-y-3">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Motto Kami</p>
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-lg bg-alma-pinkLight text-alma-pinkDark flex items-center justify-center font-bold"><i class="fa-solid fa-heart"></i></span>
+                                            <span class="font-display font-semibold text-slate-800">Berakhlaq Mulia</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-lg bg-alma-blueLight text-alma-blue flex items-center justify-center font-bold"><i class="fa-solid fa-lightbulb"></i></span>
+                                            <span class="font-display font-semibold text-slate-800">Cerdas & Kreatif</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-alma-teal flex items-center justify-center font-bold"><i class="fa-solid fa-trophy"></i></span>
+                                            <span class="font-display font-semibold text-slate-800">Prestasi Tuntas</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-alma-pinkDark font-bold text-sm uppercase tracking-wider">Profil Lembaga</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-2">Tentang Alma Bimbel</h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-alma-blue to-alma-pink mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 items-stretch">
+                <!-- Card 1 -->
+                <div class="bg-alma-pinkLight/60 border border-alma-pink/30 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-alma-pinkDark text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-800 mb-4">Filosofi & Makna Nama "Alma"</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            <strong>Alma Bimbel</strong> merupakan lembaga bimbingan belajar yang mengedepankan <strong>Akhlaq & Pendidikan Karakter</strong> untuk menghasilkan lulusan siswa yang berprestasi.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Nama <strong>"Alma"</strong> diambil dari Bahasa Arab yang memiliki arti <em>"Gemar Belajar"</em>, dengan harapan besar agar anak-anak tumbuh menjadi pribadi yang gemar, antusias, dan merasa senang dalam setiap proses belajar.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-alma-pink/20 flex items-center gap-3 text-alma-pinkDark font-semibold text-sm">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Belajar Tanpa Tekanan, Tumbuh dengan Kebahagiaan</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-alma-blueLight/60 border border-alma-blue/20 rounded-3xl p-8 sm:p-10 flex flex-col justify-between hover:shadow-lg transition-shadow">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-alma-blue text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-slate-800 mb-4">Latar Belakang Pendirian</h3>
+                        <p class="text-slate-600 leading-relaxed mb-4">
+                            Pendirian Alma Bimbel dilatarbelakangi oleh cita-cita mewujudkan pendidikan berkualitas di Indonesia yang tidak hanya mencetak mutu lulusan berprestasi tinggi dalam bidang akademis, tetapi juga memiliki <strong>budi pekerti dan akhlaq yang baik</strong>.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed">
+                            Melihat tingginya kebutuhan pendampingan belajar siswa saat ini, Alma Bimbel hadir mengambil peran aktif untuk turut berkontribusi nyata dalam memajukan dunia pendidikan, khususnya bagi masyarakat Pancur, Mayong, Jepara dan sekitarnya.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-alma-blue/20 flex items-center gap-3 text-alma-blue font-semibold text-sm">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>Sinergi Akademik & Budi Pekerti Luhur</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi Section -->
+    <section id="visi-misi" class="py-20 bg-slate-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-alma-blue font-bold text-sm uppercase tracking-wider">Arah & Tujuan</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mt-2">Visi & Misi Alma Bimbel</h2>
+                <div class="w-20 h-1.5 bg-gradient-to-r from-alma-teal to-alma-blue mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- VISI -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-alma-blue to-alma-blueDark text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+                    <div class="inline-flex items-center gap-2 bg-white/15 px-4 py-1.5 rounded-full text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-eye"></i> VISI KAMI
+                    </div>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl mb-6 leading-snug">
+                        Mencetak Generasi Berkarakter & Adaptif Zaman
+                    </h3>
+                    <ul class="space-y-5">
+                        <li class="flex items-start gap-4 bg-white/10 p-4 rounded-2xl">
+                            <span class="w-8 h-8 rounded-full bg-alma-pink text-slate-900 font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <p class="text-white/95 leading-relaxed">
+                                Menjadi bimbingan belajar yang mengedepankan <strong>akhlaq & pendidikan karakter</strong>.
+                            </p>
+                        </li>
+                        <li class="flex items-start gap-4 bg-white/10 p-4 rounded-2xl">
+                            <span class="w-8 h-8 rounded-full bg-alma-teal text-white font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <p class="text-white/95 leading-relaxed">
+                                Menjadi sarana alternatif membantu siswa untuk menambah ilmu pengetahuan sesuai dengan <strong>kurikulum & perkembangan zaman</strong>.
+                            </p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- MISI -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-100">
+                    <div class="inline-flex items-center gap-2 bg-alma-pinkLight text-alma-pinkDark px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+                        <i class="fa-solid fa-bullseye"></i> MISI KAMI
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-slate-800 mb-6">
+                        5 Pilar Utama Pendampingan Siswa
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-alma-blueLight text-alma-blue flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Prestasi Sesuai Target & Kemampuan</h4>
+                                <p class="text-sm text-slate-600 mt-1">Menjadi bimbingan belajar yang membantu siswa berprestasi secara optimal sesuai target dan potensi masing-masing.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-alma-pinkLight text-alma-pinkDark flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-hands-praying"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Berakhlaq & Mengedepankan Adab</h4>
+                                <p class="text-sm text-slate-600 mt-1">Membimbing siswa agar senantiasa berakhlaq mulia dan mengutamakan adab dalam kehidupan sehari-hari.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-alma-gold flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Berpikir Kritis, Kreatif & Inovatif</h4>
+                                <p class="text-sm text-slate-600 mt-1">Melatih pola pikir siswa agar mampu memecahkan masalah secara kritis, kreatif, dan inovatif.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-alma-teal flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Stimulasi Motorik Sesuai Usia</h4>
+                                <p class="text-sm text-slate-600 mt-1">Menstimulasi kemampuan motorik halus & kasar sesuai kebutuhan dan tahap perkembangan usia anak.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 p-4 rounded-2xl hover:bg-slate-50 transition-colors border border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0 font-bold">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Modul Menarik Sesuai Level & Tingkat</h4>
+                                <p class="text-sm text-slate-600 mt-1">Membimbing siswa menggunakan modul pembelajaran yang menarik, terstruktur, serta disesuaikan dengan level dan tingkat belajar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PROGRAM UNGGULAN ALMA BIMBEL (Sesuai Referensi Gambar User) -->
+    <!-- ===================================================================== -->
+    <section id="program" class="py-24 bg-[#F6F8FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-alma-emerald font-bold text-xs sm:text-sm uppercase tracking-widest">PROGRAM BELAJAR</span>
+                <h2 class="font-sans font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 tracking-tight">Program Unggulan Alma Bimbel</h2>
+                <p class="text-slate-500 mt-4 text-base leading-relaxed">
+                    Metode belajar bertahap yang disesuaikan dengan kemampuan dan kebutuhan setiap siswa di Mayong, Jepara.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Card 1: Kelas Calistung Ceria -->
+                <div class="bg-white rounded-3xl p-8 sm:p-9 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <span class="inline-block bg-amber-100/80 text-amber-800 font-bold text-xs px-3.5 py-1.5 rounded-full mb-5">
+                            PAUD / TK / Kelas 1
+                        </span>
+                        <h3 class="font-sans font-bold text-2xl text-slate-900 mb-3">Kelas Calistung Ceria</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-7">
+                            Membangun pondasi membaca, menulis, dan berhitung dasar dengan penuh kesabaran tanpa membuat anak tertekan.
+                        </p>
+
+                        <ul class="space-y-4 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Pengenalan huruf, suku kata & membaca lancar</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Menulis rapi & dikte kata sederhana</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Berhitung dasar & logika angka</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20mendaftar%20*Kelas%20Calistung%20Ceria*%20(PAUD/TK/Kelas%201)." target="_blank" class="w-full block text-center bg-alma-navy hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors text-sm">
+                        Daftar Kelas Calistung
+                    </a>
+                </div>
+
+                <!-- Card 2: Reguler & Persiapan ASAS MI (Highlighted / Paling Diminati) -->
+                <div class="relative bg-white rounded-3xl p-8 sm:p-9 shadow-[0_12px_40px_rgb(11,138,91,0.12)] border-2 border-alma-emerald flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                    <!-- Badge Paling Diminati -->
+                    <div class="absolute -top-4 right-6 bg-alma-emerald text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                        <i class="fa-solid fa-star text-[10px]"></i> Paling Diminati
+                    </div>
+
+                    <div>
+                        <span class="inline-block bg-emerald-100/80 text-alma-emerald font-bold text-xs px-3.5 py-1.5 rounded-full mb-5">
+                            Kelas 1 – 3 SD / MI
+                        </span>
+                        <h3 class="font-sans font-bold text-2xl text-slate-900 mb-3">Reguler & Persiapan ASAS MI</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-7">
+                            Pendampingan tugas sekolah harian dan latihan soal terstruktur menghadapi ASAS Madrasah Ibtidaiyah Kab. Jepara.
+                        </p>
+
+                        <ul class="space-y-4 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Bahasa Indonesia, Matematika & Bahasa Jawa</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Mapel PAI MI (Al-Qur'an Hadis, Akidah Akhlak, Fiqih, B. Arab)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Latihan Game Kuis Interaktif Bersuara</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20mendaftar%20*Program%20Reguler%20%26%20Persiapan%20ASAS%20MI*%20(Kelas%201-3%20SD/MI)." target="_blank" class="w-full block text-center bg-alma-emerald hover:bg-alma-emeraldDark text-white font-semibold py-3.5 px-6 rounded-xl shadow-md transition-colors text-sm">
+                        Daftar Program Reguler
+                    </a>
+                </div>
+
+                <!-- Card 3: Intensif Asesmen Madrasah -->
+                <div class="bg-white rounded-3xl p-8 sm:p-9 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+                    <div>
+                        <span class="inline-block bg-sky-100/80 text-sky-800 font-bold text-xs px-3.5 py-1.5 rounded-full mb-5">
+                            Kelas 4 – 6 SD / MI
+                        </span>
+                        <h3 class="font-sans font-bold text-2xl text-slate-900 mb-3">Intensif Asesmen Madrasah</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-7">
+                            Pemantapan materi kelas atas, bedah kisi-kisi soal ujian akhir, dan penguatan literasi serta numerasi.
+                        </p>
+
+                        <ul class="space-y-4 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Pendalaman Matematika & IPAS</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Try Out Asesmen Madrasah Kab. Jepara</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-check text-alma-emerald mt-1"></i>
+                                <span>Pembahasan soal bertahap hingga paham</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="https://wa.me/6285536332320?text=Assalamu'alaikum%20Alma%20Bimbel,%20saya%20ingin%20mendaftar%20*Intensif%20Asesmen%20Madrasah*%20(Kelas%204-6%20SD/MI)." target="_blank" class="w-full block text-center bg-alma-navy hover:bg-slate-800 text-white font-semibold py-3.5 px-6 rounded-xl transition-colors text-sm">
+                        Daftar Kelas Atas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. KUMPULAN SOAL-SOAL & LATIHAN INTERAKTIF -->
+    <!-- ===================================================================== -->
+    <section id="bank-soal" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-alma-blue font-bold text-xs sm:text-sm uppercase tracking-widest">BANK SOAL & LATIHAN</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 mt-2">Kumpulan Soal-Soal Alma Bimbel</h2>
+                <p class="text-slate-500 mt-3 text-base">
+                    Akses modul latihan soal SD/MI Kurikulum Merdeka & Kemenag Kab. Jepara, atau coba langsung kuis interaktif di bawah ini!
+                </p>
+            </div>
+
+            <!-- Filter Jenjang -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10" id="soalFilters">
+                <button onclick="filterSoal('all', this)" class="tab-active px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 transition-all">Semua Paket Soal</button>
+                <button onclick="filterSoal('calistung', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">PAUD / TK (Calistung)</button>
+                <button onclick="filterSoal('kelas1-3', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">Kelas 1 – 3 SD/MI</button>
+                <button onclick="filterSoal('kelas4-6', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">Kelas 4 – 6 SD/MI</button>
+            </div>
+
+            <!-- Grid Kartu Kumpulan Soal -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="soalGrid">
+                <!-- Item 1 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="calistung">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">PAUD / TK / Kls 1</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 25 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Latihan Calistung & Logika Angka Dasar</h3>
+                        <p class="text-sm text-slate-600 mb-5">Melengkapi suku kata bergambar, berhitung penjumlahan 1–20, dan menebalkan huruf.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('calistung')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Latihan%20Calistung%20%26%20Logika%20Angka*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl" title="Minta File PDF via WA">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="kelas1-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-alma-emerald text-xs font-bold px-3 py-1 rounded-full">Kelas 1 – 3 MI</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 30 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Bank Soal ASAS PAI MI (Akidah, Fiqih, Qur'an Hadis)</h3>
+                        <p class="text-sm text-slate-600 mb-5">Kumpulan latihan soal Asesmen Sumatif Akhir Semester Madrasah Ibtidaiyah Kab. Jepara lengkap dengan kunci jawaban.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('pai')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Bank%20Soal%20ASAS%20PAI%20MI*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="kelas1-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-alma-emerald text-xs font-bold px-3 py-1 rounded-full">Kelas 1 – 3 SD/MI</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 30 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Bahasa Jawa & Bahasa Indonesia Tematik</h3>
+                        <p class="text-sm text-slate-600 mb-5">Latihan kosakata Bahasa Jawa (Ngoko & Krama), pemahaman bacaan cerita anak, dan tata kalimat baku.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('bahasa')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Soal%20Bahasa%20Jawa%20%26%20Bahasa%20Indonesia*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="kelas1-3">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-pink-100 text-alma-pinkDark text-xs font-bold px-3 py-1 rounded-full">Kelas 1 – 3 MI</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 20 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Bahasa Arab Dasar (Mufradat Sehari-hari)</h3>
+                        <p class="text-sm text-slate-600 mb-5">Mengenal kosakata anggota keluarga, peralatan sekolah, dan angka dalam Bahasa Arab dengan metode menyenangkan.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('arab')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Soal%20Bahasa%20Arab%20Dasar*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="kelas4-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 4 – 6 SD/MI</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 35 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Try Out Asesmen Madrasah: Matematika & Numerasi</h3>
+                        <p class="text-sm text-slate-600 mb-5">Soal cerita pecahan, bangun ruang, satuan kecepatan, dan pengolahan data sesuai kisi-kisi Asesmen Madrasah Jepara.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('matematika')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Try%20Out%20Matematika%20%26%20Numerasi*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="soal-card bg-slate-50/80 border border-slate-200/80 rounded-2xl p-6 hover:shadow-md transition-all flex flex-col justify-between" data-category="kelas4-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 4 – 6 SD/MI</span>
+                            <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-file-lines mr-1"></i> 35 Soal</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Bedah Kisi-Kisi IPAS (Ilmu Pengetahuan Alam & Sosial)</h3>
+                        <p class="text-sm text-slate-600 mb-5">Latihan soal sistem organ manusia, ekosistem, energi terbarukan, dan sejarah kebudayaan Nusantara.</p>
+                    </div>
+                    <div class="flex items-center gap-2 pt-4 border-t border-slate-200/70">
+                        <button onclick="bukaKuis('ipas')" class="flex-1 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">
+                            <i class="fa-solid fa-play mr-1"></i> Kerjakan Kuis
+                        </button>
+                        <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20meminta%20modul%20PDF%20*Bedah%20Kisi-Kisi%20IPAS*." target="_blank" class="bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2.5 px-3.5 rounded-xl">
+                            <i class="fa-solid fa-download"></i> PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Mini Quiz Arena -->
+            <div id="quizArena" class="bg-gradient-to-br from-alma-blueLight via-white to-alma-pinkLight border-2 border-alma-blue/20 rounded-3xl p-6 sm:p-10 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-2 bg-alma-blue text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            <i class="fa-solid fa-gamepad"></i> SIMULASI KUIS INTERAKTIF
+                        </span>
+                        <h3 id="quizTitle" class="font-display font-bold text-2xl text-slate-800">Latihan Soal Cepat Alma Bimbel</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="quizScoreBadge" class="bg-white px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-alma-emerald">
+                            Skor: 0 / 0
+                        </span>
+                        <button onclick="resetKuis()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quizContainer" class="space-y-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Lokasi Section -->
+    <section id="kontak" class="py-20 bg-gradient-to-br from-alma-blueDark via-alma-blue to-alma-pinkDark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-[2.5rem] p-8 sm:p-12 lg:p-16">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <span class="inline-block bg-white/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">Hubungi Kami</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">
+                            Siap Mendampingi Putra-Putri Anda Meraih Prestasi Tuntas!
+                        </h2>
+                        <p class="text-white/90 text-base sm:text-lg">
+                            Daftarkan putra-putri Anda sekarang atau konsultasikan kebutuhan belajar anak bersama pengajar ramah di Alma Bimbel.
+                        </p>
+
+                        <div class="space-y-4 pt-2">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/75 uppercase font-semibold">Alamat Lengkap</p>
+                                    <p class="font-medium text-base">Pancur Kajok Rt. 13 Rw. 03, Ds. Pancur, Kec. Mayong, Kab. Jepara</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-brands fa-whatsapp"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/75 uppercase font-semibold">WhatsApp / Telepon</p>
+                                    <p class="font-medium text-lg">0855-3633-2320</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-white/75 uppercase font-semibold">Email & Website Referensi</p>
+                                    <p class="font-medium text-sm sm:text-base">ditapatrasia@gmail.com | sites.google.com/view/bundadita</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media -->
+                        <div class="pt-4 flex flex-wrap items-center gap-4">
+                            <span class="text-sm text-white/80 font-medium">Ikuti Media Sosial Kami:</span>
+                            <span class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1.5 rounded-full text-sm">
+                                <i class="fa-brands fa-facebook"></i> Rifahsilma
+                            </span>
+                            <span class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1.5 rounded-full text-sm">
+                                <i class="fa-brands fa-instagram"></i> <i class="fa-brands fa-tiktok"></i> Ibundaleena
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white text-slate-800 rounded-3xl p-8 shadow-2xl">
+                            <h3 class="font-display font-bold text-2xl text-alma-blue mb-2">Kirim Pesan Cepat</h3>
+                            <p class="text-sm text-slate-500 mb-6">Isi data singkat di bawah ini untuk langsung terhubung ke WhatsApp Admin Alma Bimbel.</p>
+
+                            <form id="waForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nama Orang Tua / Siswa</label>
+                                    <input type="text" id="namaInput" required placeholder="Contoh: Ibu Siti / Ananda Aisyah" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-alma-blue focus:ring-2 focus:ring-alma-blue/20 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Pilihan Program Belajar</label>
+                                    <select id="jenjangInput" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-alma-blue focus:ring-2 focus:ring-alma-blue/20 outline-none text-sm bg-white">
+                                        <option value="Kelas Calistung Ceria (PAUD / TK / Kelas 1)">Kelas Calistung Ceria (PAUD / TK / Kelas 1)</option>
+                                        <option value="Reguler & Persiapan ASAS MI (Kelas 1 - 3 SD/MI)">Reguler & Persiapan ASAS MI (Kelas 1 – 3 SD/MI)</option>
+                                        <option value="Intensif Asesmen Madrasah (Kelas 4 - 6 SD/MI)">Intensif Asesmen Madrasah (Kelas 4 – 6 SD/MI)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Pesan / Pertanyaan</label>
+                                    <textarea id="pesanInput" rows="3" placeholder="Tanyakan jadwal bimbingan atau biaya..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-alma-blue focus:ring-2 focus:ring-alma-blue/20 outline-none text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-alma-emerald hover:bg-alma-emeraldDark text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    Kirim via WhatsApp
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-display font-bold text-lg text-white mb-1">Alma Bimbel</p>
+            <p class="text-xs text-slate-400 mb-4">"Berakhlaq, Cerdas, Prestasi Tuntas" — Pancur Kajok Rt. 13 Rw. 03 Kec. Mayong Kab. Jepara</p>
+            <p class="text-xs text-slate-500">&copy; 2026 Alma Bimbel. Seluruh Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285536332320?text=Halo%20Alma%20Bimbel,%20saya%20ingin%20info%20pendaftaran." target="_blank" aria-label="Chat WhatsApp" class="fixed bottom-6 right-6 z-50 bg-alma-emerald hover:bg-alma-emeraldDark text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Filter Paket Soal
+        function filterSoal(category, el) {
+            const buttons = document.querySelectorAll('#soalFilters button');
+            buttons.forEach(b => {
+                b.classList.remove('tab-active');
+                b.classList.add('text-slate-600');
+            });
+            el.classList.add('tab-active');
+            el.classList.remove('text-slate-600');
+
+            const cards = document.querySelectorAll('.soal-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Database Kuis Interaktif
+        const bankKuis = {
+            calistung: {
+                judul: "Kuis Calistung Ceria (PAUD / TK / Kelas 1)",
+                soal: [
+                    {
+                        tanya: "1. Lengkapilah suku kata berikut menjadi nama buah: 'A - P - E - ...'",
+                        opsi: ["L", "M", "R", "S"],
+                        benar: 0,
+                        bahas: "Huruf yang tepat adalah 'L' sehingga membentuk kata A-P-E-L."
+                    },
+                    {
+                        tanya: "2. Ibu membeli 7 jeruk, lalu Bibi memberi 5 jeruk lagi. Berapa jumlah jeruk Ibu sekarang?",
+                        opsi: ["11 jeruk", "12 jeruk", "13 jeruk", "10 jeruk"],
+                        benar: 1,
+                        bahas: "7 + 5 = 12 jeruk."
+                    },
+                    {
+                        tanya: "3. Sebelum mulai belajar di Alma Bimbel, sikap yang baik adalah...",
+                        opsi: ["Langsung bermain", "Berdoa dan memberi salam", "Berteriak-teriak", "Tidur di meja"],
+                        benar: 1,
+                        bahas: "Mengawali belajar dengan berdoa dan memberi salam adalah wujud akhlaq mulia."
+                    }
+                ]
+            },
+            pai: {
+                judul: "Kuis ASAS PAI MI (Kelas 1 – 3 MI)",
+                soal: [
+                    {
+                        tanya: "1. Rukun Islam yang kedua adalah...",
+                        opsi: ["Membayar zakat", "Mendirikan salat", "Berpuasa di bulan Ramadan", "Mengucap dua kalimat syahadat"],
+                        benar: 1,
+                        bahas: "Urutan Rukun Islam: 1. Syahadat, 2. Salat, 3. Zakat, 4. Puasa, 5. Haji."
+                    },
+                    {
+                        tanya: "2. Surah Al-Fatihah disebut juga Ummul Qur'an yang artinya...",
+                        opsi: ["Penutup Al-Qur'an", "Induk Al-Qur'an", "Cahaya Al-Qur'an", "Petunjuk Malam"],
+                        benar: 1,
+                        bahas: "Ummul Qur'an berarti induk atau pembuka kitab suci Al-Qur'an."
+                    },
+                    {
+                        tanya: "3. Ketika berbicara dengan orang tua dan guru, kita harus menggunakan bahasa yang...",
+                        opsi: ["Keras dan cepat", "Sopan dan lembut", "Sambil membelakangi", "Tergesa-gesa"],
+                        benar: 1,
+                        bahas: "Adab kepada orang tua dan guru adalah berbicara dengan sopan dan lembut."
+                    }
+                ]
+            },
+            bahasa: {
+                judul: "Kuis Bahasa Jawa & Bahasa Indonesia (Kelas 1 – 3)",
+                soal: [
+                    {
+                        tanya: "1. Tembung 'Mangan' yen dikramakake dadi...",
+                        opsi: ["Sare", "Dahar / Neda", "Tindak", "Ngombe"],
+                        benar: 1,
+                        bahas: "Basa kramane 'mangan' yaiku dahar (krama inggil) utawa neda (krama madya)."
+                    },
+                    {
+                        tanya: "2. Penulisan huruf kapital yang benar terdapat pada kalimat...",
+                        opsi: ["saya tinggal di kecamatan mayong.", "Saya tinggal di Kecamatan Mayong.", "Saya Tinggal Di kecamatan Mayong.", "saya Tinggal di Kecamatan mayong."],
+                        benar: 1,
+                        bahas: "Huruf kapital digunakan pada awal kalimat dan nama tempat/wilayah (Kecamatan Mayong)."
+                    }
+                ]
+            },
+            arab: {
+                judul: "Kuis Bahasa Arab Dasar (Kelas 1 – 3 MI)",
+                soal: [
+                    {
+                        tanya: "1. Arti dari kata Bahasa Arab 'كِتَابٌ' (Kitaabun) adalah...",
+                        opsi: ["Pena", "Buku", "Meja", "Papan tulis"],
+                        benar: 1,
+                        bahas: "Kitaabun (كِتَابٌ) artinya buku."
+                    },
+                    {
+                        tanya: "2. Bahasa Arab dari 'Ibu' adalah...",
+                        opsi: ["أَبٌ (Abun)", "أُمٌّ (Ummun)", "أَخٌ (Akhun)", "جَدٌّ (Jaddun)"],
+                        benar: 1,
+                        bahas: "Ummun (أُمٌّ) artinya Ibu, sedangkan Abun artinya Ayah."
+                    }
+                ]
+            },
+            matematika: {
+                judul: "Kuis Try Out Asesmen Madrasah: Matematika (Kelas 4 – 6)",
+                soal: [
+                    {
+                        tanya: "1. Hasil dari 3/4 + 1/2 adalah...",
+                        opsi: ["4/6", "1 1/4", "4/4", "1 1/2"],
+                        benar: 1,
+                        bahas: "3/4 + 2/4 = 5/4 = 1 1/4."
+                    },
+                    {
+                        tanya: "2. Sebuah kubus memiliki panjang rusuk 6 cm. Berapakah volume kubus tersebut?",
+                        opsi: ["36 cm³", "108 cm³", "216 cm³", "72 cm³"],
+                        benar: 2,
+                        bahas: "Volume kubus = s × s × s = 6 × 6 × 6 = 216 cm³."
+                    }
+                ]
+            },
+            ipas: {
+                judul: "Kuis Bedah Kisi-Kisi IPAS (Kelas 4 – 6 SD/MI)",
+                soal: [
+                    {
+                        tanya: "1. Proses tumbuhan membuat makanannya sendiri dengan bantuan cahaya matahari disebut...",
+                        opsi: ["Respirasi", "Fotosintesis", "Adaptasi", "Evaporasi"],
+                        benar: 1,
+                        bahas: "Fotosintesis terjadi pada daun yang mengandung klorofil dengan bantuan cahaya matahari."
+                    },
+                    {
+                        tanya: "2. Kabupaten Jepara terkenal sebagai pusat kerajinan seni...",
+                        opsi: ["Batik Tulis", "Seni Ukir Kayu", "Gerabah Tanah Liat", "Tenun Ikat"],
+                        benar: 1,
+                        bahas: "Kabupaten Jepara dikenal luas sebagai Kota Ukir dengan kualitas seni ukir kayu mendunia."
+                    }
+                ]
+            }
+        };
+
+        let currentTopic = 'pai';
+        let score = 0;
+        let answeredCount = 0;
+
+        function bukaKuis(topic) {
+            currentTopic = topic;
+            renderKuis();
+            document.getElementById('quizArena').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetKuis() {
+            renderKuis();
+        }
+
+        function renderKuis() {
+            const data = bankKuis[currentTopic];
+            score = 0;
+            answeredCount = 0;
+            document.getElementById('quizTitle').textContent = data.judul;
+            document.getElementById('quizScoreBadge').textContent = `Skor: 0 / ${data.soal.length}`;
+
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            data.soal.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm';
+                card.innerHTML = `
+                    <p class="font-bold text-slate-800 mb-4">${item.tanya}</p>
+                    <div class="grid sm:grid-cols-2 gap-3" id="opsi-${qIdx}">
+                        ${item.opsi.map((opt, oIdx) => `
+                            <button onclick="jawabSoal(${qIdx}, ${oIdx}, this)" class="text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-alma-blue hover:bg-alma-blueLight/40 text-sm font-medium text-slate-700 transition-all">
+                                <span class="inline-block w-6 h-6 rounded-full bg-slate-100 text-center text-xs leading-6 font-bold mr-2">${String.fromCharCode(65 + oIdx)}</span>
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-${qIdx}" class="hidden mt-4 p-3.5 rounded-xl text-xs font-medium"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function jawabSoal(qIdx, selectedIdx, btnEl) {
+            const data = bankKuis[currentTopic];
+            const item = data.soal[qIdx];
+            const opsiContainer = document.getElementById(`opsi-${qIdx}`);
+            const buttons = opsiContainer.querySelectorAll('button');
+            const feedback = document.getElementById(`feedback-${qIdx}`);
+
+            // Disable semua tombol di soal ini
+            buttons.forEach((b, idx) => {
+                b.disabled = true;
+                b.classList.remove('hover:border-alma-blue', 'hover:bg-alma-blueLight/40');
+                if (idx === item.benar) {
+                    b.classList.add('bg-emerald-50', 'border-alma-emerald', 'text-alma-emerald', 'font-bold');
+                }
+            });
+
+            answeredCount++;
+            if (selectedIdx === item.benar) {
+                score++;
+                feedback.className = 'mt-4 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-alma-emerald mr-1.5"></i> <strong>Benar!</strong> ${item.bahas}`;
+            } else {
+                btnEl.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-700');
+                feedback.className = 'mt-4 p-3.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200 block';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i> <strong>Kurang tepat.</strong> ${item.bahas}`;
+            }
+
+            document.getElementById('quizScoreBadge').textContent = `Skor: ${score} / ${data.soal.length}`;
+        }
+
+        // Inisialisasi kuis default saat halaman dibuka
+        renderKuis();
+
+        // WhatsApp Form Redirect
+        document.getElementById('waForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nama = document.getElementById('namaInput').value;
+            const jenjang = document.getElementById('jenjangInput').value;
+            const pesan = document.getElementById('pesanInput').value;
+            const text = `Assalamu'alaikum Alma Bimbel,%0A%0ASaya ingin mendaftar / bertanya informasi bimbingan belajar:%0A• *Nama:* ${encodeURIComponent(nama)}%0A• *Program:* ${encodeURIComponent(jenjang)}%0A• *Pesan:* ${encodeURIComponent(pesan || 'Mohon info jadwal dan rincian programnya.')}`;
+            window.open(`https://wa.me/6285536332320?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
