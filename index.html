@@ -472,7 +472,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 2. KUMPULAN SOAL-SOAL ONLINE ALMA BIMBEL (10 Paket Soal Resmi) -->
+    <!-- 2. KUMPULAN SOAL-SOAL ONLINE ALMA BIMBEL (20 Paket Soal Resmi) -->
     <!-- ===================================================================== -->
     <section id="bank-soal" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -487,25 +487,29 @@
             <!-- Filter Jenjang Kelas -->
             <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" id="soalFilters">
                 <button onclick="filterSoal('all', this)" class="tab-active px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 transition-all">
-                    Semua Kelas (10)
+                    Semua Kelas (20)
                 </button>
                 <button onclick="filterSoal('kelas1', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">
-                    Kelas 1 (4)
+                    Kelas 1 (6)
+                </button>
+                <button onclick="filterSoal('kelas2', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">
+                    Kelas 2 (2)
                 </button>
                 <button onclick="filterSoal('kelas3', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">
-                    Kelas 3 (2)
+                    Kelas 3 (4)
                 </button>
                 <button onclick="filterSoal('kelas4', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">
-                    Kelas 4 (2)
+                    Kelas 4 (4)
                 </button>
                 <button onclick="filterSoal('kelas5', this)" class="px-5 py-2.5 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-alma-emerald transition-all">
-                    Kelas 5 (2)
+                    Kelas 5 (4)
                 </button>
             </div>
 
-            <!-- Grid Kartu 10 Kumpulan Soal -->
+            <!-- Grid Kartu 20 Kumpulan Soal -->
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="soalGrid">
 
+                <!-- ================= KELAS 1 ================= -->
                 <!-- 1. Bahasa Indonesia Kelas 1 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-alma-blue/40 transition-all flex flex-col justify-between" data-category="kelas1">
                     <div>
@@ -521,7 +525,22 @@
                     </a>
                 </div>
 
-                <!-- 2. Akidah Akhlaq Kelas 1 -->
+                <!-- 2. Matematika Kelas 1 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="kelas1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 1 SD/MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Matematika Kelas 1</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal berhitung bilangan, penjumlahan, pengurangan, serta pengenalan bangun datar dasar Kelas 1.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Matematika-Kelas-1/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 3. Akidah Akhlaq Kelas 1 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-alma-pink/50 transition-all flex flex-col justify-between" data-category="kelas1">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -536,7 +555,22 @@
                     </a>
                 </div>
 
-                <!-- 3. Pendidikan Pancasila Kelas 1 -->
+                <!-- 4. Fiqih Kelas 1 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between" data-category="kelas1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 1 MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Fiqih Kelas 1</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal rukun Islam, tata cara bersuci (thaharah), dan pembiasaan ibadah sehari-hari siswa Kelas 1 MI.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Fiqih-Kelas-1/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 5. Pendidikan Pancasila Kelas 1 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-rose-300 transition-all flex flex-col justify-between" data-category="kelas1">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -551,7 +585,7 @@
                     </a>
                 </div>
 
-                <!-- 4. Al Qur'an Hadits Kelas 1 -->
+                <!-- 6. Al Qur'an Hadits Kelas 1 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="kelas1">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -566,7 +600,69 @@
                     </a>
                 </div>
 
-                <!-- 5. Pendidikan Pancasila Kelas 3 -->
+                <!-- ================= KELAS 2 ================= -->
+                <!-- 7. Matematika Kelas 2 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="kelas2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 2 SD/MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Matematika Kelas 2</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal bilangan cacah sampai ratusan, pengukuran panjang dan berat, serta perkalian dasar Kelas 2.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Matematika-Kelas-2/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 8. Fiqih Kelas 2 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between" data-category="kelas2">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 2 MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Fiqih Kelas 2</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal azan dan iqamah, bacaan serta gerakan salat fardu, dan zikir setelah salat untuk Kelas 2 MI.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Fiqih-Kelas-2/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- ================= KELAS 3 ================= -->
+                <!-- 9. Matematika Kelas 3 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="kelas3">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-alma-emerald text-xs font-bold px-3 py-1 rounded-full">Kelas 3 SD/MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Matematika Kelas 3</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal operasi hitung perkalian dan pembagian, pecahan sederhana, serta keliling bangun datar Kelas 3.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Matematika-Kelas-3" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 10. Fiqih Kelas 3 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between" data-category="kelas3">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-emerald-100 text-alma-emerald text-xs font-bold px-3 py-1 rounded-full">Kelas 3 MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Fiqih Kelas 3</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal salat sunnah rawatib, salat jama' dan qashar, serta ketentuan puasa Ramadan siswa Kelas 3 MI.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Fiqih-Kelas-3/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 11. Pendidikan Pancasila Kelas 3 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-rose-300 transition-all flex flex-col justify-between" data-category="kelas3">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -581,7 +677,7 @@
                     </a>
                 </div>
 
-                <!-- 6. Al Qur'an Hadits Kelas 3 -->
+                <!-- 12. Al Qur'an Hadits Kelas 3 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="kelas3">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -596,7 +692,38 @@
                     </a>
                 </div>
 
-                <!-- 7. Pendidikan Pancasila Kelas 4 -->
+                <!-- ================= KELAS 4 ================= -->
+                <!-- 13. Matematika Kelas 4 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="kelas4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 4 SD/MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Matematika Kelas 4</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal pecahan senilai dan desimal, faktor dan kelipatan bilangan, serta luas bangun datar Kelas 4.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Matematika-Kelas-4/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 14. Fiqih Kelas 4 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between" data-category="kelas4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 4 MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Fiqih Kelas 4</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal ketentuan zakat fitrah, infak dan sedekah, serta tata cara salat Idul Fitri dan Idul Adha.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Fiqih-Kelas-4/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 15. Pendidikan Pancasila Kelas 4 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-rose-300 transition-all flex flex-col justify-between" data-category="kelas4">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -611,7 +738,7 @@
                     </a>
                 </div>
 
-                <!-- 8. Al Qur'an Hadits Kelas 4 -->
+                <!-- 16. Al Qur'an Hadits Kelas 4 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="kelas4">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -626,7 +753,38 @@
                     </a>
                 </div>
 
-                <!-- 9. Pendidikan Pancasila Kelas 5 -->
+                <!-- ================= KELAS 5 ================= -->
+                <!-- 17. Matematika Kelas 5 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-indigo-300 transition-all flex flex-col justify-between" data-category="kelas5">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 5 SD/MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-calculator"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Matematika Kelas 5</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal operasi hitung pecahan campuran, skala dan perbandingan, serta volume bangun ruang Kelas 5.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Matematika-Kelas-5/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 18. Fiqih Kelas 5 -->
+                <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-teal-300 transition-all flex flex-col justify-between" data-category="kelas5">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">Kelas 5 MI</span>
+                            <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center"><i class="fa-solid fa-mosque"></i></span>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-800 mb-2">Fiqih Kelas 5</h3>
+                        <p class="text-sm text-slate-600 mb-6">Latihan soal ketentuan kurban dan akikah, tata cara ibadah haji dan umrah, serta makanan halal dan haram.</p>
+                    </div>
+                    <a href="https://almabimbel1120.github.io/Fiqih-Kelas-5/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-alma-emerald hover:bg-alma-emeraldDark text-white text-sm font-bold py-3 px-4 rounded-xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-play"></i> Mulai Kerjakan Soal
+                    </a>
+                </div>
+
+                <!-- 19. Pendidikan Pancasila Kelas 5 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-rose-300 transition-all flex flex-col justify-between" data-category="kelas5">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -641,7 +799,7 @@
                     </a>
                 </div>
 
-                <!-- 10. Al Qur'an Hadits Kelas 5 -->
+                <!-- 20. Al Qur'an Hadits Kelas 5 -->
                 <div class="soal-card bg-slate-50/90 border border-slate-200/80 rounded-2xl p-6 hover:shadow-lg hover:border-emerald-300 transition-all flex flex-col justify-between" data-category="kelas5">
                     <div>
                         <div class="flex items-center justify-between mb-4">
