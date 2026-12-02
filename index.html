@@ -377,7 +377,7 @@
 
             <div class="flex flex-wrap justify-center gap-2.5 mb-12" id="quiz-filter-tabs">
                 <button data-filter="all" class="filter-btn tab-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 transition-all">
-                    Semua Kelas (30)
+                    Semua Kelas (32)
                 </button>
                 <button data-filter="kelas-1" class="filter-btn bg-white text-slate-600 hover:border-alma-emerald px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border border-slate-200 transition-all">
                     Kelas 1
@@ -596,7 +596,7 @@
             });
         }
 
-        // 2. Portofolio Kumpulan Soal Online Alma Bimbel (30 Paket Soal)
+        // 2. Portofolio Kumpulan Soal Online Alma Bimbel (32 Paket Soal)
         const portfolioQuizzes = [
             // Kelas 1
             { title: "Bahasa Indonesia Kelas 1", grade: "kelas-1", gradeLabel: "Kelas 1 MI/SD", category: "Bahasa", icon: "fa-book-open", color: "rose", url: "https://almabimbel1120.github.io/Bahasa-Indonesia-Kelas-1/" },
@@ -637,6 +637,8 @@
             { title: "SKI Kelas 5", grade: "kelas-5", gradeLabel: "Kelas 5 MI/SD", category: "PAI MI", icon: "fa-landmark", color: "purple", url: "https://almabimbel1120.github.io/SKI-Kelas-5/" },
 
             // Kelas 6
+            { title: "Bahasa Arab Kelas 6", grade: "kelas-6", gradeLabel: "Kelas 6 MI/SD", category: "Bahasa", icon: "fa-language", color: "amber", url: "https://almabimbel1120.github.io/Bahasa-Arab-Kelas-6/" },
+            { title: "SKI Kelas 6", grade: "kelas-6", gradeLabel: "Kelas 6 MI/SD", category: "PAI MI", icon: "fa-landmark", color: "purple", url: "https://almabimbel1120.github.io/SKI-Kelas-6/" },
             { title: "Bahasa Inggris Kelas 6", grade: "kelas-6", gradeLabel: "Kelas 6 MI/SD", category: "Bahasa", icon: "fa-earth-americas", color: "sky", url: "https://almabimbel1120.github.io/Bahasa-Inggris-Kelas-6/" },
             { title: "Bahasa Jawa Kelas 6", grade: "kelas-6", gradeLabel: "Kelas 6 MI/SD", category: "Muatan Lokal", icon: "fa-feather-pointed", color: "orange", url: "https://almabimbel1120.github.io/Bahasa-Jawa-Kelas-6/" }
         ];
@@ -716,7 +718,8 @@
                 btn.classList.remove('bg-white', 'text-slate-600');
 
                 activeGradeFilter = btn.getAttribute('data-filter');
-                renderPortfolioCards();
+        // Render awal seluruh 32 paket soal
+        renderPortfolioCards();
             });
         });
 
